@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Village Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Scrolling Welcome Bar -->
+    <div class="welcome-bar">
+        <div class="scrolling-text">
+            <i class="fas fa-home"></i> उमरगा गावात आपले स्वागत
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('add_member') }}">Add Member</a></li>
+            <li><a href="{{ url_for('members') }}">View Members</a></li>
+            <li><a href="{{ url_for('media') }}">Media</a></li>
+            <li><a href="{{ url_for('works') }}">Works</a></li>
+            <li><a href="#" onclick="changeLanguage('en')">English</a></li>
+            <li><a href="#" onclick="changeLanguage('hi')">Hindi</a></li>
+            <li><a href="#" onclick="changeLanguage('mr')">Marathi</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 id="welcome">Welcome to Village Management Dashboard</h1>
+
+        <div class="search-bar">
+            <form action="{{ url_for('members') }}" method="GET">
+                <input type="text" name="search" placeholder="Search members by name or Aadhar" value="{{ request.args.get('search', '') }}">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <p>{{ total_members }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Male</h3>
+                <p>{{ male_count }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Female</h3>
+                <p>{{ female_count }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Children (<18)</h3>
+                <p>{{ children_count }}</p>
+            </div>
+        </div>
+
+        <div class="village-info">
+            <div class="members-section">
+                <h2>👉 Village Main Members</h2>
+                <div class="member-cards">
+                    <div class="member-card">
+                        <h3>Sarpanch</h3>
+                        <p>Amol Birajdar</p>
+                    </div>
+                    <div class="member-card">
+                        <h3>Upsarpanch</h3>
+                        <p>Govind Thormote</p>
+                    </div>
+                    <div class="member-card">
+                        <h3>Gramsevak</h3>
+                        <p>Maruti Thormote</p>
+                    </div>
+                </div>
+            </div>
+            <div class="panchayat-image">
+                <img src="https://via.placeholder.com/400x300?text=Gram+Panchayat+Building" alt="Gram Panchayat Building">
+            </div>
+        </div>
+
+        <h2>Media Gallery</h2>
+        <div class="gallery">
+            {% for media in media_files %}
+                <div class="media-item">
+                    <img src="{{ url_for('uploaded_file', filename=media.file_name) }}" alt="{{ media.file_name }}">
+                    <p>{{ media.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+</body>
+</html>

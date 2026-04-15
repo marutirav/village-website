@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works - Village Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('add_member') }}">Add Member</a></li>
+            <li><a href="{{ url_for('members') }}">View Members</a></li>
+            <li><a href="{{ url_for('media') }}">Media</a></li>
+            <li><a href="{{ url_for('works') }}">Works</a></li>
+            <li><a href="{{ url_for('add_work') }}">Add Work</a></li>
+            <li><a href="#" onclick="changeLanguage('en')">English</a></li>
+            <li><a href="#" onclick="changeLanguage('hi')">Hindi</a></li>
+            <li><a href="#" onclick="changeLanguage('mr')">Marathi</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Village Work Status</h1>
+
+        <h2>🕒 Work is Pending</h2>
+        <div class="work-cards">
+            {% for work in pending_works %}
+                <div class="work-card">
+                    <h3>{{ work.title }}</h3>
+                    <p>{{ work.description }}</p>
+                    <p><strong>Date:</strong> {{ work.date }}</p>
+                    {% if work.file_name %}
+                        <img src="{{ url_for('uploaded_file', filename=work.file_name) }}" alt="{{ work.title }}">
+                    {% endif %}
+                    <button class="delete-btn" onclick="deleteWork({{ work.id }})">Delete</button>
+                </div>
+            {% endfor %}
+        </div>
+
+        <h2>✅ Work is Done</h2>
+        <div class="work-cards">
+            {% for work in done_works %}
+                <div class="work-card">
+                    <h3>{{ work.title }}</h3>
+                    <p>{{ work.description }}</p>
+                    <p><strong>Completion Date:</strong> {{ work.date }}</p>
+                    {% if work.file_name %}
+                        <img src="{{ url_for('uploaded_file', filename=work.file_name) }}" alt="{{ work.title }}">
+                    {% endif %}
+                    <button class="delete-btn" onclick="deleteWork({{ work.id }})">Delete</button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+    <script>
+        function deleteWork(id) {
+            if (confirm('Are you sure you want to delete this work?')) {
+                window.location.href = '/delete-work/' + id;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media - Village Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('add_member') }}">Add Member</a></li>
+            <li><a href="{{ url_for('members') }}">View Members</a></li>
+            <li><a href="{{ url_for('media') }}">Media</a></li>
+            <li><a href="{{ url_for('works') }}">Works</a></li>
+            <li><a href="#" onclick="changeLanguage('en')">English</a></li>
+            <li><a href="#" onclick="changeLanguage('hi')">Hindi</a></li>
+            <li><a href="#" onclick="changeLanguage('mr')">Marathi</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Media Upload</h1>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="success">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <form method="POST" enctype="multipart/form-data">
+            <label for="file">Select Photo:</label>
+            <input type="file" id="file" name="file" accept="image/*" required>
+
+            <label for="title">Title (Optional):</label>
+            <input type="text" id="title" name="title">
+
+            <label for="description">Description (Required):</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <button type="submit">Upload</button>
+        </form>
+
+        <h2>Uploaded Photos</h2>
+        <div class="gallery">
+            {% for media in media_files %}
+                <div class="media-item">
+                    <img src="{{ url_for('uploaded_file', filename=media.file_name) }}" alt="{{ media.file_name }}">
+                    <p>{{ media.description }}</p>
+                    <button class="delete-btn" onclick="deleteMedia({{ media.id }})">Delete</button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/language.js') }}"></script>
+    <script>
+        function deleteMedia(id) {
+            if (confirm('Are you sure you want to delete this media?')) {
+                window.location.href = '/delete-media/' + id;
+            }
+        }
+    </script>
+</body>
+</html>
